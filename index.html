@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#F1F4F6">
+  <title>Заявка № 853933 — Кабинет покупателя</title>
+  <meta name="description" content="Учебный прототип кабинета покупателя: статус заявки, товарные позиции, реквизиты и итог оплаты.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Кабинет покупателя, учебный прототип">
+        <img src="assets/favicon.svg" width="28" height="28" alt="">
+        <span class="brand-name">Кабинет покупателя</span>
+      </a>
+      <span class="badge badge-demo">Учебный прототип</span>
+    </div>
+  </header>
+
+  <div id="demo-panel" class="demo-strip"></div>
+
+  <main id="main" class="page container">
+    <section id="order-header" class="order-head" aria-label="Заявка"></section>
+    <div class="layout">
+      <div class="main-col">
+        <section id="status-progress" class="panel status-panel" aria-live="polite" aria-label="Статус заявки"></section>
+        <section id="action-card" class="action-card" aria-label="Что делать дальше"></section>
+        <section id="items-list" class="panel items-panel" aria-label="Товарные позиции"></section>
+        <section id="requisites" class="panel req-panel" aria-label="Реквизиты покупателя"></section>
+        <section id="status-help" class="panel help-panel" aria-label="Как меняется статус заявки"></section>
+      </div>
+      <aside class="side-col" aria-label="Итог и оплата">
+        <div id="summary-card" class="panel summary-card"></div>
+        <div id="payment-card" class="panel payment-card"></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div id="footer-note"></div>
+    </div>
+  </footer>
+
+  <noscript><p class="noscript-note">Для работы страницы нужен JavaScript. Данные заявки лежат в data/order.json.</p></noscript>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

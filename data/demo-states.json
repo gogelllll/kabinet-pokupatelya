@@ -1,0 +1,77 @@
+{
+  "defaultState": "matching",
+  "demoNote": "Демо-данные: десятая позиция и её цена придуманы только для показа состояний после подбора.",
+  "states": [
+    {
+      "id": "matching",
+      "label": "Подбираем товары",
+      "description": "Исходные данные заявки: 9 из 10 позиций подобраны, одна ожидает подбора.",
+      "stage": "matching",
+      "payment": "unpaid",
+      "overrides": {}
+    },
+    {
+      "id": "offer_ready",
+      "label": "Предложение готово",
+      "description": "Все позиции подобраны, итог зафиксирован. Десятая позиция показана с демо-ценой.",
+      "stage": "offer_ready",
+      "payment": "awaiting_payment",
+      "overrides": {
+        "items": [
+          {
+            "id": 10,
+            "supplierName": "Тройник ПВХ для наружной канализации DN160/110, 45°",
+            "supplierSku": "DEMO-010",
+            "unitPriceKopecks": 149000,
+            "lineTotalKopecks": 596000,
+            "shippingEta": "3-5 рабочих дней после оплаты",
+            "status": "matched",
+            "isDemo": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "in_progress",
+      "label": "В работе",
+      "description": "Счёт оплачен, заявка передана в работу и готовится к отгрузке.",
+      "stage": "in_progress",
+      "payment": "paid",
+      "overrides": {
+        "items": [
+          {
+            "id": 10,
+            "supplierName": "Тройник ПВХ для наружной канализации DN160/110, 45°",
+            "supplierSku": "DEMO-010",
+            "unitPriceKopecks": 149000,
+            "lineTotalKopecks": 596000,
+            "shippingEta": "3-5 рабочих дней после оплаты",
+            "status": "matched",
+            "isDemo": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "completed",
+      "label": "Завершена",
+      "description": "Все позиции отгружены, заявка завершена.",
+      "stage": "completed",
+      "payment": "paid",
+      "overrides": {
+        "items": [
+          {
+            "id": 10,
+            "supplierName": "Тройник ПВХ для наружной канализации DN160/110, 45°",
+            "supplierSku": "DEMO-010",
+            "unitPriceKopecks": 149000,
+            "lineTotalKopecks": 596000,
+            "shippingEta": "3-5 рабочих дней после оплаты",
+            "status": "matched",
+            "isDemo": true
+          }
+        ]
+      }
+    }
+  ]
+}
