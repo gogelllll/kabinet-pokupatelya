@@ -9,9 +9,8 @@
 
 Исходный код: https://github.com/gogelllll/kabinet-pokupatelya
 
-Ссылки включаются после публикации по шагам из раздела «Публикация на GitHub
-Pages». Решение о публикации принимает владелец. Если ссылки ещё не открываются,
-раздел «Публикация на GitHub Pages» описывает, как их включить.
+Демо открывается без входа и без авторизации. Исходный код открыт для
+проверяющего.
 
 ## Что умеет прототип
 
@@ -194,7 +193,12 @@ node --test tests/*.test.js
 
 ## Публикация на GitHub Pages
 
-Публикация не выполнена автоматически. Шаги ниже воспроизводят её полностью.
+Прототип опубликован на GitHub Pages: https://gogelllll.github.io/kabinet-pokupatelya/.
+В репозитории две ветки с одинаковыми файлами: `main` с исходниками и `gh-pages`
+для публикации. GitHub включил Pages автоматически после появления ветки
+`gh-pages`.
+
+Шаги ниже воспроизводят публикацию для нового репозитория.
 
 1. Создайте публичный репозиторий `gogelllll/kabinet-pokupatelya` на GitHub.
 2. Из корня проекта выполните команды:
@@ -209,15 +213,32 @@ git push -u origin main
 Команда `git remote add origin` нужна, если remote ещё нет. Для `git push` нужна
 авторизация GitHub. Локальный `.git` уже инициализирован, ветка `main`.
 
-3. В GitHub откройте Settings → Pages → Build and deployment. Выберите Source:
-   Deploy from a branch. Укажите Branch `main`, папка `/ (root)`. Нажмите Save.
-   Файл `.nojekyll` уже лежит в репозитории.
-4. Через 1–3 минуты проверьте адреса:
+3. Создайте и отправьте ветку для публикации:
+
+```bash
+git checkout -b gh-pages
+git push -u origin gh-pages
+```
+
+или отправьте ветку `main` в ветку `gh-pages`:
+
+```bash
+git push origin main:gh-pages
+```
+
+Файл `.nojekyll` уже лежит в репозитории.
+
+4. Если Pages не включился автоматически, откройте в GitHub
+   Settings → Pages → Build and deployment. Выберите Source: Deploy from a branch.
+   Укажите Branch `gh-pages`, папка `/ (root)`, нажмите Save. Вместо `gh-pages`
+   можно указать ветку `main`, папка `/ (root)`.
+
+5. Через 1–3 минуты проверьте адреса:
 
 - `https://gogelllll.github.io/kabinet-pokupatelya/`
 - `https://gogelllll.github.io/kabinet-pokupatelya/?state=offer_ready`
 
-5. Нажмите кнопку «Скачать счёт PDF» и проверьте файл.
+6. Нажмите кнопку «Скачать счёт PDF» и проверьте файл.
 
 Примечание: `materials/invoice-demo.pdf` и `materials/materials.zip` исключены
 через `.gitignore`. Бинарные исходники не нужны для работы сайта: PDF счёта лежит
@@ -231,6 +252,9 @@ git push -u origin main
   1440×900 и mobile 390×844. Отдельно проверяется нижняя граница 320px на
   состояниях `matching` и `offer_ready`.
 - По последнему прогону: 168 проверок из 168 прошли.
+- Опубликованное демо проверено: главная и все 4 состояния отвечают 200,
+  ресурсы и `assets/invoice-demo.pdf.b64` отдаются, SHA-256 счёта после
+  декодирования совпал.
 - Нет горизонтальной прокрутки на 1440px, 390px и 320px.
 - Консоль браузера без ошибок во всех состояниях.
 - На странице 10 позиций, переключатель работает, `?state=xxx` открывает
